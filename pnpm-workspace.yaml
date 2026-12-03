@@ -3,7 +3,15 @@ allowBuilds:
   sharp: true
   lefthook: true
 
-shellEmulator: true
-strictDepBuilds: true
+autoDedupe: true
 
 engineStrict: true
+
+lockfile:
+  includeResolutionSettings: true
+
+minimumReleaseAge: 1440
+
+saveTypes: true
+
+shellEmulator: true

@@ -1,19 +1,25 @@
-# Include only build inputs and reusable optimized assets.
+# Build context allowlist.
 **
+
 !package.json
 !pnpm-lock.yaml
 !pnpm-workspace.yaml
-!.npmrc
 !astro.config.ts
-!tsconfig.json
 !keystatic.config.tsx
+!tsconfig.json
 !.gitignore
+
 !src/**
 !content/**
 !public/**
 !scripts/prune-assets.ts
+
+# Runtime configuration is copied separately from application sources.
 !Caddyfile
+
+# Restore only reusable Astro build caches, never installed dependencies.
 !node_modules/.astro/assets/**
 !node_modules/.astro/fonts/**
 !node_modules/.astro/remote-content/**
+
 **/*.test.*

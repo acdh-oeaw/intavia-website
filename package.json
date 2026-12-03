@@ -6,7 +6,6 @@
 	"engines": {
 		"node": "^26"
 	},
-	"packageManager": "pnpm@12.23.0",
 	"scripts": {
 		"build": "run-s build:site assets:prune generate:search-index",
 		"build:site": "astro build",
@@ -20,7 +19,6 @@
 		"lint:code:fix": "pnpm run lint:code:check --fix",
 		"lint:styles:check": "stylelint \"./**/*.@(astro|css)\" --cache --ignore-path ./.gitignore",
 		"lint:styles:fix": "pnpm run lint:styles:check --fix",
-		"preinstall": "npx only-allow pnpm",
 		"prepare": "run-s setup",
 		"setup": "is-in-ci || lefthook install",
 		"start": "astro preview",
@@ -137,9 +135,14 @@
 		}
 	},
 	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "^12",
+			"onFail": "download"
+		},
 		"runtime": {
 			"name": "node",
-			"version": "^26.13.1",
+			"version": "^26",
 			"onFail": "download"
 		}
 	}
