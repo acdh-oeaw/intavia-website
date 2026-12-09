@@ -1,6 +1,10 @@
 :3000 {
 	root * /usr/share/caddy
 
+	handle /health {
+		respond "OK" 200
+	}
+
 	@baseRoot expression `'{$APP_BASE_PATH}' != '' && {http.request.uri.path} == '{$APP_BASE_PATH}'`
 	redir @baseRoot {$APP_BASE_PATH}/ 308
 
